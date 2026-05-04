@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Керування Номерами{% endblock %}
+
+{% block content %}
+    <h2>🏠 Керування Номерами Готелю</h2>
+    <p>Тут ви можете додавати, редагувати та видаляти номери.</p>
+    
+    <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <a href="{{ url_for('add_room') }}" style="padding: 10px 15px; background-color: var(--color-success); color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">
+            ➕ Додати Новий Номер
+        </a>
+        <p>Всього номерів: <strong>{{ rooms | length }}</strong></p>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; background-color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <thead>
+            <tr style="background-color: var(--color-primary); color: white;">
+                <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">ID</th>
+                <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Номер</th>
+                <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Категорія</th>
+                <th style="padding: 10px; border: 1px solid #ddd; text-align: right;">Ціна/Ніч (грн)</th>
+                <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">Статус</th>
+                <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for room in rooms %}
+                
+                {# ЛОГІКА СТИЛІВ: визначаємо повний рядок стилів #}
+                {% set status_style = "" %}
+                {% if room.status == 'Вільний' %}
+                    {% set status_style = "background-color: #d4edda; color: #155724;" %}
+                {% elif room.status == 'Зайнятий' %}
+                    {% set status_style = "background-color: #f8d7da; color: #721c24;" %}
+                {% elif room.status == 'Прибирання' %}
+                    {% set status_style = "background-color: #fff3cd; color: #856404;" %}
+                {% else %}
+                    {% set status_style = "background-color: #d1ecf1; color: #0c5460;" %}
+                {% endif %}
+                {# КІНЕЦЬ ЛОГІКИ СТИЛІВ #}
+
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ room.id }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;"><strong>{{ room.number }}</strong></td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">{{ room.category }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">{{ "{:,.2f}".format(room.price_per_night) }}</td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                      
+                            {{ room.status }}
+                        </span>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                        <div style="display: flex; justify-content: center; gap: 5px;">
+                            <a href="{{ url_for('edit_room', room_id=room.id) }}" style="padding: 5px 10px; background-color: var(--color-primary); color: white; text-decoration: none; border-radius: 4px;">✏️ Редагувати</a>
+                            <form method="POST" action="{{ url_for('delete_room', room_id=room.id) }}" onsubmit="return confirm('Ви впевнені, що хочете видалити номер {{ room.number }}? (Це неможливо, якщо є активні бронювання)');" style="margin: 0;">
+                                <button type="submit" style="padding: 5px 10px; background-color: red; color: white; border: none; border-radius: 4px; cursor: pointer;">🗑 Видалити</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p style="margin-top: 15px;"><a href="{{ url_for('admin_dashboard') }}">⬅️ Назад до Панелі Персоналу</a></p>
+{% endblock %}

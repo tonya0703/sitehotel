@@ -1,0 +1,179 @@
+/* ---- 1. КОЛЬОРИ ТА ОСНОВНІ ЗМІННІ ---- */
+:root {
+    /* Кольорова гама на основі зображення Lviv Hotel */
+    --color-bg-light: #f4f0e7; /* Світло-бежевий фон */
+    --color-text-dark: #6b4c3e; /* Темно-коричневий текст/лого */
+    --color-border: #d4d0c7;
+    
+    /* Допоміжні кольори */
+    --color-primary: #8a5a44; /* Основний акцентний колір */
+    --color-success: #4caf50;
+    --color-accent: #ff9800; 
+    --font-size-base: 1.1em; /* Збільшений базовий розмір шрифту */
+    --padding-base: 12px; /* Збільшений внутрішній відступ */
+}
+
+body {
+    font-family: 'Georgia', serif; 
+    color: #333;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+/* ---- 2. СТИЛІ ШАПКИ (HEADER) ---- */
+
+.header-custom {
+    background-color: var(--color-bg-light);
+    border-bottom: 1px solid var(--color-border);
+    padding: 15px 0; 
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px; 
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 30px; 
+    flex-basis: 33%; 
+}
+
+.nav-left {
+    justify-content: flex-start;
+}
+
+.nav-center {
+    flex-grow: 0; 
+    flex-shrink: 0;
+    text-align: center;
+    flex-basis: 33%; 
+}
+
+.nav-right {
+    justify-content: flex-end;
+}
+
+/* Назва Готелю (Центральний елемент) */
+.hotel-title {
+    font-size: 3em; 
+    font-weight: 500;
+    color: var(--color-text-dark);
+    font-family: 'Times New Roman', serif;
+    letter-spacing: 2px;
+}
+
+.hotel-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Загальний стиль посилань та елементів управління (КНОПКИ ЗРОБЛЕНІ БІЛЬШИМИ) */
+.nav-link, .language-select {
+    font-size: var(--font-size-base); 
+    text-decoration: none;
+    color: var(--color-text-dark);
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 5px 10px; 
+}
+
+.nav-link:hover, .language-select:hover {
+    color: var(--color-primary);
+}
+
+/* Стиль кнопки "МЕНЮ" */
+.menu-icon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-line {
+    width: 25px; 
+    height: 3px; 
+    background-color: var(--color-text-dark);
+}
+
+/* Стиль кнопки "РЕЄСТРАЦІЯ" / "ВИХІД" */
+.nav-button {
+    background-color: transparent; 
+    border: 2px solid var(--color-text-dark);
+    border-radius: 4px;
+    padding: 10px 18px; 
+    font-size: 1em;
+    font-weight: bold;
+    color: var(--color-text-dark);
+    text-transform: uppercase;
+    transition: all 0.2s;
+}
+
+.nav-button.book-button:hover {
+    background-color: var(--color-text-dark);
+    color: white;
+}
+
+
+/* ---- 3. СТИЛІ ОСНОВНОГО КОНТЕНТУ ---- */
+
+main { 
+    font-family: Arial, sans-serif; /* Повертаємо Arial для контенту */
+    padding: var(--padding-base); 
+    max-width: 1200px; 
+    margin: 20px auto; 
+    background-color: white; 
+    border-radius: 8px; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+}
+
+/* Стилі для елементів форми, щоб відповідати загальній стилістиці */
+button[type="submit"], .nav-button {
+    font-family: 'Georgia', serif;
+}
+
+/* Додаткові стилі для кнопок у формах (пошук, заселення) */
+button[type="submit"] {
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--color-text-dark);
+}
+
+/* Стилі для flashes, оскільки їх зручно мати інлайн */
+.flashes { list-style: none; padding: 10px 20px; border-radius: 5px; margin-bottom: 15px; font-weight: bold; text-align: center; }
+.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+
+/* Стилі для search-form у index.html */
+.search-form {
+    display: flex; 
+    gap: 10px; 
+    flex-wrap: wrap; 
+    align-items: flex-end;
+}
+.search-form label {
+    font-weight: bold;
+}
+.search-form input, .search-form select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Керування Послугами{% endblock %}
+
+{% block content %}
+    <h2 class="title is-4">🧺 Керування Послугами Готелю</h2>
+    <p class="subtitle is-6">Тут ви можете додавати, редагувати та видаляти додаткові послуги.</p>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="{{ url_for('add_service') }}" class="button is-success is-medium">
+            <i class="fas fa-plus"></i> &nbsp; Додати Нову Послугу
+        </a>
+    </div>
+
+    <table class="table is-striped is-hoverable is-fullwidth">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Назва</th>
+                <th>Опис</th>
+                <th>Ціна (грн)</th>
+                <th style="width: 200px;">Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for service in services %}
+            <tr>
+                <td>{{ service.id }}</td>
+                <td>{{ service.name }}</td>
+                <td>{{ service.description or '—' }}</td>
+                <td>{{ "{:,.2f}".format(service.price | float) }}</td>
+                <td>
+                    <div class="buttons has-addons">
+                        <a href="{{ url_for('edit_service', service_id=service.id) }}" class="button is-small is-warning">Редагувати</a>
+                        <form method="POST" action="{{ url_for('delete_service', service_id=service.id) }}" style="display: inline;" onsubmit="return confirm('Ви впевнені, що хочете видалити послугу «{{ service.name }}»?');">
+                            <button type="submit" class="button is-small is-danger">Видалити</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <p style="margin-top: 20px;"><a href="{{ url_for('admin_dashboard') }}">⬅️ Назад до Панелі Персоналу</a></p>
+{% endblock %}

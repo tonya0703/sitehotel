@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Пошук Номерів{% endblock %}
+
+{% block content %}
+    <h2>🔍 Пошук Доступних Номерів</h2>
+    
+    <form method="POST" action="{{ url_for('index') }}" class="search-form" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;">
+        <div>
+            <label for="date_from">Дата Заїзду:</label>
+            <input type="date" id="date_from" name="date_from" required value="{{ request.form.get('date_from') or '' }}">
+        </div>
+
+        <div>
+            <label for="date_to">Дата Виїзду:</label>
+            <input type="date" id="date_to" name="date_to" required value="{{ request.form.get('date_to') or '' }}">
+        </div>
+        
+        <div>
+            <label for="category">Категорія:</label>
+            <select id="category" name="category">
+                <option value="all">Усі категорії</option>
+                {% for cat in categories %}
+                    <option value="{{ cat[0] }}" {% if request.form.get('category') == cat[0] %}selected{% endif %}>{{ cat[0] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <button type="submit" style="padding: 8px 15px;">Знайти Номери</button>
+    </form>
+    
+    <hr>
+
+    <h3>{% if request.method == 'POST' %}Знайдені Результати ({{ rooms|length }} категорій){% else %}Введіть критерії для пошуку та перевірки доступності{% endif %}</h3>
+    
+    <div class="rooms-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+        {% if rooms %}
+            {% for category_name, price, count in rooms %}
+                <div class="room-card" style="border: 1px solid var(--color-primary); padding: 15px; border-radius: 8px; background-color: var(--color-bg-light);">
+                    <h4>Категорія: {{ category_name }}</h4>
+                    <p>Ціна за ніч: <strong>{{ price }} грн</strong></p> 
+                    <p style="color: green;">Вільних номерів: <strong>{{ count }}</strong></p>
+
+                    {% if current_user.is_authenticated and current_user.get_id().startswith('client') %}
+                        <form method="POST" action="{{ url_for('book_room_by_category') }}">
+                            <input type="hidden" name="date_from" value="{{ request.form.get('date_from') }}">
+                            <input type="hidden" name="date_to" value="{{ request.form.get('date_to') }}">
+                            <input type="hidden" name="category" value="{{ category_name }}">
+                            <button type="submit" style="background-color: var(--color-success); color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 10px;">✅ Забронювати цю категорію</button>
+                        </form>
+                    {% elif not current_user.is_authenticated %}
+                        <p style="color: var(--color-primary); margin-top: 10px;">Для бронювання, будь ласка, <a href="{{ url_for('login') }}">увійдіть</a>.</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% elif request.method == 'POST' %}
+             <p>На жаль, за вашими критеріями вільних номерів не знайдено.</p>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Мої Бронювання{% endblock %}
+
+{% block content %}
+    <h2>📋 Ваші Бронювання</h2>
+
+    {% if bookings %}
+        <ul style="list-style-type: none; padding: 0;">
+            {% for booking in bookings %}
+                <li style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 8px; background-color: #fff;">
+                    <h3>Бронювання №{{ booking.id }}</h3>
+                    <p><strong>Номер:</strong> {{ booking.room.number }} ({{ booking.room.category }})</p>
+                    <p><strong>Дати:</strong> з {{ booking.date_from.strftime('%d.%m.%Y') }} до {{ booking.date_to.strftime('%d.%m.%Y') }}</p>
+                    <p><strong>Загальна Вартість:</strong> <strong>{{ booking.total_price }} грн</strong></p>
+                    <p><strong>Статус:</strong> 
+                        {% if booking.is_completed %}
+                            <span style="color: grey; font-weight: bold;">✅ Завершено</span>
+                        {% elif booking.is_checked_in %}
+                            <span style="color: red; font-weight: bold;">🔑 Зайнято (Ви заселені)</span>
+                        {% else %}
+                            <span style="color: orange; font-weight: bold;">⏳ Очікує Заселення</span>
+                        {% endif %}
+                    </p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>У вас поки що немає активних чи завершених бронювань.</p>
+        <p><a href="{{ url_for('index') }}">Знайдіть і забронюйте свій ідеальний номер!</a></p>
+    {% endif %}
+
+{% endblock %}

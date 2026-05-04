@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Панель Персоналу{% endblock %}
+
+{% block content %}
+    <h2>🛠️ Панель Ресепціоніста</h2>
+    <p>Ласкаво просимо, {{ current_user.full_name }} ({{ current_user.role }})!</p>
+
+    {% if current_user.role == 'Менеджер' %}
+        <h3 style="margin-top: 30px;">⚙️ Інструменти Менеджера</h3>
+        <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+            
+            <a href="{{ url_for('manage_rooms') }}" class="button is-link is-large">
+                🏠 Керувати Номерами
+            </a>
+            
+            <a href="{{ url_for('manage_services') }}" class="button is-warning is-large">
+                🧺 Керувати Послугами
+            </a>
+            
+        </div>
+        <hr>
+    {% endif %}
+
+    <h3 style="margin-top: 30px;">🛠️ Статус Фонду</h3>
+    <div style="display: flex; gap: 20px; text-align: center;">
+        <div style="flex: 1; padding: 10px; border: 1px solid #007bff; border-radius: 4px;">
+            <strong>Всього номерів:</strong> {{ rooms_status.total }}
+        </div>
+        <div style="flex: 1; padding: 10px; border: 1px solid #4caf50; border-radius: 4px;">
+            <strong>Вільні:</strong> {{ rooms_status.available }}
+        </div>
+        <div style="flex: 1; padding: 10px; border: 1px solid #f44336; border-radius: 4px;">
+            <strong>Зайняті:</strong> {{ rooms_status.occupied }}
+        </div>
+    </div>
+    
+    <hr>
+
+
+    <h3 style="margin-top: 20px;">🛏️ Очікують Заселення (Check-in)</h3>
+    <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px;">
+        {% if check_in_list %}
+            <table class="table is-striped is-fullwidth">
+                <thead>
+                    <tr>
+                        <th>ID Броні</th>
+                        <th>Клієнт</th>
+                        <th>Номер</th>
+                        <th>Категорія</th>
+                        <th>Дати</th>
+                        <th>Сума</th>
+                        <th>Дія</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in check_in_list %}
+                    <tr>
+                        <td>{{ booking.id }}</td>
+                        <td>{{ booking.client.full_name }}</td>
+                        <td>{{ booking.room.number }}</td>
+                        <td>{{ booking.room.category }}</td>
+                        <td>{{ booking.date_from }} - {{ booking.date_to }}</td>
+                        <td>{{ booking.total_price }} грн</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('check_in', booking_id=booking.id) }}">
+                                <button type="submit" class="button is-small is-success">Заселити</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Немає бронювань, які очікують заселення сьогодні.</p>
+        {% endif %}
+    </div>
+
+    <h3 style="margin-top: 30px;">🚪 Очікують Виселення (Check-out)</h3>
+    <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px;">
+        {% if check_out_list %}
+            <table class="table is-striped is-fullwidth">
+                <thead>
+                    <tr>
+                        <th>ID Броні</th>
+                        <th>Клієнт</th>
+                        <th>Номер</th>
+                        <th>Дати</th>
+                        <th>Сума</th>
+                        <th>Дія</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in check_out_list %}
+                    <tr>
+                        <td>{{ booking.id }}</td>
+                        <td>{{ booking.client.full_name }}</td>
+                        <td>{{ booking.room.number }}</td>
+                        <td>{{ booking.date_from }} - {{ booking.date_to }}</td>
+                        <td>{{ booking.total_price }} грн</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('check_out', booking_id=booking.id) }}">
+                                <button type="submit" class="button is-small is-danger">Виселити та Оплатити</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Немає клієнтів, які очікують виселення сьогодні.</p>
+        {% endif %}
+    </div>
+
+{% endblock %}

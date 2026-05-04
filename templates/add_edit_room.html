@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ form_title }}{% endblock %}
+
+{% block content %}
+    <h2>🏠 {{ form_title }}</h2>
+    <p>Введіть дані для нового номера або відредагуйте існуючий.</p>
+
+    <form method="POST" action="{{ url_for(room and 'edit_room' or 'add_room', room_id=room.id if room else none) }}" class="box" style="max-width: 500px;">
+        
+        <div class="field">
+            <label class="label">Номер (унікальний)</label>
+            <div class="control">
+                <input class="input" type="text" name="number" value="{{ room.number if room else '' }}" required>
+            </div>
+        </div>
+
+        <div class="field">
+            <label class="label">Категорія</label>
+            <div class="control">
+                <div class="select is-fullwidth">
+                    <select name="category" required>
+                        {% if room and room.category not in categories %}
+                            <option value="{{ room.category }}" selected>{{ room.category }} (поточна)</option>
+                        {% endif %}
+                        {% for cat in categories %}
+                            <option value="{{ cat }}" {% if room and room.category == cat %}selected{% endif %}>{{ cat }}</option>
+                        {% endfor %}
+                        <option value="Люкс" {% if not room or room.category == 'Люкс' %}selected{% endif %}>Люкс</option>
+                        <option value="Звичайний" {% if not room or room.category == 'Звичайний' %}selected{% endif %}>Звичайний</option>
+                        <option value="Економ" {% if not room or room.category == 'Економ' %}selected{% endif %}>Економ</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label class="label">Ціна за Ніч (грн)</label>
+            <div class="control">
+                <input class="input" type="number" step="0.01" name="price_per_night" value="{{ room.price_per_night if room else '0.00' }}" required>
+            </div>
+        </div>
+        
+        {% if room %}
+        <div class="field">
+            <label class="label">Статус Номера</label>
+            <div class="control">
+                <div class="select is-fullwidth">
+                    <select name="status" required>
+                        <option value="Вільний" {% if room.status == 'Вільний' %}selected{% endif %}>Вільний</option>
+                        <option value="Зайнятий" {% if room.status == 'Зайнятий' %}selected{% endif %}>Зайнятий</option>
+                        <option value="На прибиранні" {% if room.status == 'На прибиранні' %}selected{% endif %}>На прибиранні</option>
+                        <option value="Ремонт" {% if room.status == 'Ремонт' %}selected{% endif %}>Ремонт</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        
+        <div class="field is-grouped" style="margin-top: 30px;">
+            <div class="control" style="flex-grow: 1;">
+                <button type="submit" class="button is-success is-large is-fullwidth" style="font-weight: bold; padding: 15px 0;">
+                    <i class="fas fa-save"></i> &nbsp; ЗБЕРЕГТИ НОМЕР
+                </button>
+            </div>
+            
+        </div>
+        
+        <div class="field is-grouped" style="margin-top: 15px;">
+            <div class="control" style="flex-grow: 1;">
+                <a href="{{ url_for('manage_rooms') }}" class="button is-light is-large is-fullwidth" style="padding: 15px 0;">
+                    <i class="fas fa-times"></i> &nbsp; СКАСУВАТИ ТА ПОВЕРНУТИСЬ
+                </a>
+            </div>
+        </div>
+
+    </form>
+    
+    <p style="margin-top: 20px;"><a href="{{ url_for('manage_rooms') }}">⬅️ Назад до Керування Номерами</a></p>
+{% endblock %}

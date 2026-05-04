@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Готельна Система - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}"> 
+</head>
+<body>
+    
+    <header class="header-custom">
+        <nav class="nav-container">
+            <div class="nav-left">
+                <a href="#" class="nav-link menu-icon">
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                    МЕНЮ
+                </a>
+                <span class="language-select">
+                    УКРАЇНСЬКА ▼
+                </span>
+            </div>
+
+            <div class="nav-center">
+                <span class="hotel-title">
+                    <a href="{{ url_for('index') }}">MY HOTEL APP</a>
+                </span>
+            </div>
+
+            <div class="nav-right">
+                
+                {% if current_user.is_authenticated %}
+                    {% if current_user.get_id().startswith('client') %}
+                         <a href="{{ url_for('view_bookings') }}" class="nav-link auth-link">📋 МОЇ БРОНЮВАННЯ</a>
+                    {% else %}
+                        <a href="{{ url_for('admin_dashboard') }}" class="nav-link auth-link">🛠 АДМІН ПАНЕЛЬ</a>
+                    {% endif %}
+                    <a href="{{ url_for('logout') }}" class="nav-button auth-logout">🚪 ВИХІД</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="nav-link auth-link">🔑 ВХІД</a>
+                    <a href="{{ url_for('register') }}" class="nav-button book-button">📝 РЕЄСТРАЦІЯ</a>
+                {% endif %}
+                
+            </div>
+        </nav>
+    </header>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <ul class="flashes {{ category }}"><li>{{ message }}</li></ul>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>
